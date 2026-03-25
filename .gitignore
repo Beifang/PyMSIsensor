@@ -1,0 +1,8 @@
+cpp-msisensor/
+msisensor-zip/
+*.zip
+
+# Large binary genomics artifacts (optional)
+*.bam
+*.bai
+
