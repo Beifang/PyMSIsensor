@@ -1,11 +1,38 @@
 # pymsisensor
 
-Python reimplementation of `msisensor` (dinglab/msisensor).
+Python reimplementation of `msisensor` (ding-lab/msisensor).
 
-This repo is a placeholder initialized to host the Python port. The full implementation will be added in follow-up commits.
+## Installation
 
-## Planned commands
+```bash
+pip install -e .
+```
 
-- `scan`: scan microsatellite and homopolymer sites from a reference FASTA
-- `msi`: score microsatellite instability from tumor/normal (or tumor-only) BAM files
+## Usage
+
+### Scan reference
+
+```bash
+msisensor scan -d reference.fa -o microsatellites.list
+```
+
+### MSI scoring (paired tumor/normal)
+
+```bash
+msisensor msi -d microsatellites.list -n normal.bam -t tumor.bam -o output.prefix -e example.bed
+```
+
+Output files (similar to the C++ tool):
+
+- `output.prefix`
+- `output.prefix_dis` (distribution)
+- `output.prefix_somatic`
+- `output.prefix_germline`
+
+### MSI scoring (tumor-only)
+
+```bash
+msisensor msi -d microsatellites.list -t tumor.bam -o output.prefix
+```
+
 
