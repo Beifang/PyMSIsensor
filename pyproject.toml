@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "msisensor"
+version = "0.1.0"
+description = "A Python reimplementation of the paired tumor-normal MSIsensor workflow."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "pysam>=0.22",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+msisensor = "msisensor.cli:main"
+pymsisensor = "pymsisensor.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
